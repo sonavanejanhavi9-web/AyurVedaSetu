@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Medicinal Plants of India (Dravyaguna) — AyurVedaSetu{% endblock %}
+
+{% block content %}
+<div class="container page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <span class="page-kicker">Dravyaguna Vijnana · Botanical Monographs</span>
+    <h1 class="page-title">Medicinal Plants Directory</h1>
+    <p class="page-desc">
+      Explore botanical monographs documenting Ayurvedic energetics (Rasa Panchaka), plant family classifications, classical citations, and official pharmacopoeial standards.
+    </p>
+  </div>
+
+  <!-- Search & Family Filter -->
+  <form action="{{ url_for('plants') }}" method="GET" class="filter-controls-form">
+    <div class="search-input-group main-search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input 
+        type="text" 
+        name="q" 
+        value="{{ search_q }}" 
+        placeholder="Search by English name, Sanskrit name, botanical name, or properties..."
+      >
+      <button type="submit" class="btn btn-primary">Search</button>
+      {% if search_q or selected_fam != 'All' %}
+      <a href="{{ url_for('plants') }}" class="btn btn-outline">Reset</a>
+      {% endif %}
+    </div>
+
+    <!-- Family Selection -->
+    <div class="category-tabs">
+      {% for fam in families %}
+      <a 
+        href="{{ url_for('plants', q=search_q, family=fam) }}" 
+        class="category-tab {% if selected_fam == fam %}active{% endif %}"
+      >
+        {% if fam == 'All' %}All Botanical Families{% else %}Family: {{ fam }}{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </form>
+
+  <!-- Plants Cards Grid -->
+  {% if plants %}
+  <div class="grid grid-3">
+    {% for plant in plants %}
+    <article class="card plant-card">
+      <div class="card-meta">
+        <span class="card-category">Family: {{ plant.family }}</span>
+        <span class="card-status verified-badge">✓ {{ plant.review_status }}</span>
+      </div>
+
+      <div class="plant-header">
+        <div>
+          <h2 class="plant-sanskrit">
+            <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">{{ plant.sanskrit_name }}</a>
+          </h2>
+          <p class="plant-common">{{ plant.common_name }} · <em>{{ plant.botanical_name }}</em></p>
+        </div>
+        <span class="devanagari-script">{{ plant.sanskrit_script }}</span>
+      </div>
+
+      <!-- Rasa Panchaka Snapshot -->
+      <div class="plant-strip">
+        <div><strong>Virya:</strong> {{ plant.virya }}</div>
+        <div><strong>Vipaka:</strong> {{ plant.vipaka }}</div>
+        <div class="full-width"><strong>Dosha Karma:</strong> {{ plant.dosha_karma }}</div>
+      </div>
+
+      <p class="plant-desc">{{ plant.traditional_context[:170] }}...</p>
+
+      <div class="card-footer">
+        <span class="claim-type-tag">{{ plant.claim_type }}</span>
+        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}" class="card-read-link">View Full Monograph &rarr;</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state-box">
+    <div class="empty-icon">🌿</div>
+    <h3>No Botanical Records Found</h3>
+    <p>No plants matched your search criteria. Try another keyword or reset the filters.</p>
+    <a href="{{ url_for('plants') }}" class="btn btn-primary">View All Plants</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

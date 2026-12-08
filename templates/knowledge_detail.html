@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}{{ entry.title }} — AyurVedaSetu{% endblock %}
+
+{% block content %}
+<div class="container article-container">
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb-nav">
+    <a href="{{ url_for('library') }}">&larr; Back to Knowledge Library</a>
+    <span>/</span>
+    <span class="active-crumb">{{ entry.category }}</span>
+  </nav>
+
+  <!-- Article Header -->
+  <header class="article-header">
+    <div class="article-meta-top">
+      <span class="article-category">{{ entry.category }}</span>
+      <span class="dot-separator">·</span>
+      <span class="verified-status">✓ {{ entry.review_status }}</span>
+      <span class="dot-separator">·</span>
+      <span class="reading-time">⏱ {{ entry.reading_time_minutes }} min read</span>
+      <span class="dot-separator">·</span>
+      <span class="claim-badge">{{ entry.claim_type }}</span>
+    </div>
+
+    <h1 class="article-headline">{{ entry.title }}</h1>
+
+    {% if entry.classical_reference %}
+    <div class="shloka-banner">
+      <span class="shloka-banner-label">Primary Classical Verse Excerpt:</span>
+      <p class="shloka-verse">{{ entry.classical_reference }}</p>
+    </div>
+    {% endif %}
+
+    <div class="article-intro-box">
+      <p>{{ entry.summary }}</p>
+    </div>
+  </header>
+
+  <!-- Main Article Body -->
+  <article class="article-content">
+    <section class="content-block">
+      <h2 class="content-heading">Systematic Conceptual Exposition</h2>
+      <div class="content-body">
+        {{ entry.explanation | replace('\n\n', '<br><br>') | safe }}
+      </div>
+    </section>
+
+    <section class="content-block bg-sage-light p-box">
+      <h2 class="content-heading">Traditional & Textual Lineage Context</h2>
+      <p class="content-body">{{ entry.traditional_context }}</p>
+
+      {% if entry.modern_research_note %}
+      <div class="modern-research-box">
+        <h3>Modern Biomedical / Epistemological Research Note:</h3>
+        <p>{{ entry.modern_research_note }}</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- Bibliographic Source References -->
+    <section class="content-block sources-section">
+      <div class="sources-header">
+        <h2 class="content-heading">Bibliographic Source References</h2>
+        <span class="sources-badge">Audited Against Primary Texts</span>
+      </div>
+
+      <div class="sources-list">
+        {% for src in sources %}
+        <div class="source-card">
+          <div class="source-top">
+            <h3 class="source-title">{{ src.title }}</h3>
+            <span class="source-type-tag">{{ src.source_type }}</span>
+          </div>
+          <div class="source-details">
+            <p><strong>Author / Edition:</strong> {{ src.author_or_organization }}</p>
+            <p><strong>Publication Details:</strong> {{ src.publication_details }}</p>
+            <p class="cited-page"><strong>Exact Cited Section/Page:</strong> {{ src.relevant_section_or_page }}</p>
+            <p class="relationship-note"><em>Relationship Note:</em> {{ src.relationship_note }}</p>
+          </div>
+          {% if src.source_url %}
+          <a href="{{ src.source_url }}" target="_blank" rel="noreferrer" class="source-portal-link">
+            Open Official Source Portal ↗
+          </a>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Linked Plant Monograph if any -->
+    {% if linked_plant %}
+    <section class="content-block">
+      <div class="linked-plant-banner">
+        <div>
+          <span class="kicker">Botanical Monograph</span>
+          <h3>{{ linked_plant.sanskrit_name }} ({{ linked_plant.common_name }})</h3>
+          <p>Read the dedicated botanical profile with Rasa Panchaka energetic matrices and precautions.</p>
+        </div>
+        <a href="{{ url_for('plant_detail', plant_id=linked_plant.id) }}" class="btn btn-primary">Open Plant Monograph &rarr;</a>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Scholarly Feedback & Correction Form -->
+    <section class="content-block feedback-box">
+      <h3>Suggest a Textual Correction or Report Missing Citation</h3>
+      <p>Help maintain rigorous academic standards for this entry.</p>
+
+      <form action="{{ url_for('submit_feedback') }}" method="POST" class="feedback-form">
+        <input type="hidden" name="record_id" value="{{ entry.id }}">
+        <input type="hidden" name="record_title" value="{{ entry.title }}">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="feedback_type">Feedback Type:</label>
+            <select name="feedback_type" id="feedback_type">
+              <option value="Correction Suggestion">Correction Suggestion (Verse interpretation)</option>
+              <option value="Missing Reference">Report Missing Classical Reference</option>
+              <option value="Citation Query">Question Existing Citation or Page</option>
+              <option value="General Feedback">General Comment</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="user_name">Your Name (Optional):</label>
+            <input type="text" name="user_name" id="user_name" placeholder="Scholar / Student">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Detailed Note / Citation Reference:</label>
+          <textarea name="message" id="message" rows="3" required placeholder="Specify text edition, chapter verse, or corrections..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit to Academic Registry</button>
+      </form>
+    </section>
+  </article>
+
+  <!-- Related Knowledge Entries -->
+  {% if related %}
+  <aside class="related-entries-section">
+    <h2 class="section-title">Related Knowledge Records</h2>
+    <div class="grid grid-2">
+      {% for rel in related %}
+      <div class="card knowledge-card">
+        <div class="card-meta">
+          <span class="card-category">{{ rel.category }}</span>
+        </div>
+        <h3 class="card-title">
+          <a href="{{ url_for('knowledge_detail', entry_id=rel.id) }}">{{ rel.title }}</a>
+        </h3>
+        <p class="card-summary">{{ rel.summary }}</p>
+        <a href="{{ url_for('knowledge_detail', entry_id=rel.id) }}" class="card-read-link">Read Entry &rarr;</a>
+      </div>
+      {% endfor %}
+    </div>
+  </aside>
+  {% endif %}
+
+</div>
+{% endblock %}

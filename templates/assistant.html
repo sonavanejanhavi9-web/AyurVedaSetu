@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Educational Learning Assistant — AyurVedaSetu{% endblock %}
+
+{% block content %}
+<div class="container assistant-container">
+
+  <!-- Header -->
+  <div class="page-header assistant-header">
+    <div class="header-titles">
+      <span class="page-kicker">Retrieval-Grounded Educational AI · Zero Hallucination</span>
+      <h1 class="page-title">AyurVedaSetu Learning Assistant</h1>
+      <p class="page-desc">
+        Contextual question answering strictly cited from classical Sanskrit treatises and official pharmacopoeias.
+      </p>
+    </div>
+    <button id="clearChatBtn" class="btn btn-outline btn-sm">Clear Session</button>
+  </div>
+
+  <!-- Safety Warning Banner -->
+  <div class="assistant-safety-card">
+    <span class="safety-icon">🛡️</span>
+    <div>
+      <strong>Educational AI Boundary:</strong> This assistant is constrained to provide academic information on classical Indian Knowledge Systems. It does not provide medical diagnosis, prescription adjustments, emergency treatment, or dosage advice.
+    </div>
+  </div>
+
+  <!-- Chat Log Window -->
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-feed" id="chatFeed">
+      <!-- Welcome Message -->
+      <div class="chat-message bot-message">
+        <div class="message-avatar">✨</div>
+        <div class="message-body">
+          <p>
+            Namaste! I am the <strong>AyurVedaSetu Learning Assistant</strong>, designed to assist your academic study of Indian Knowledge Systems (IKS) and classical Ayurvedic literature.
+          </p>
+          <p>
+            I answer questions by retrieving verifiable records from our curated repository (including Charaka Samhita, Sushruta Samhita, Ashtanga Hridaya, and the Ayurvedic Pharmacopoeia of India).
+          </p>
+          <ul class="assistant-welcome-rules">
+            <li>I do not provide medical advice, diagnosis, or dosage prescriptions.</li>
+            <li>Every answer lists the exact classical or botanical sources that informed it.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Processing Indicator -->
+    <div class="chat-loading" id="chatLoading" style="display: none;">
+      <div class="spinner"></div>
+      <span>Retrieving verified classical records & assembling citations...</span>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="chat-input-bar">
+      <form id="chatForm" class="chat-form">
+        <input 
+          type="text" 
+          id="chatInput" 
+          placeholder="Ask about classical texts, Dinacharya, Dravyaguna energetics, or concepts..." 
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="sendBtn" class="btn btn-primary">
+          <span>Ask</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Suggested Inquiries -->
+  <div class="suggested-queries-box">
+    <h3>Suggested Inquiries (Click to Ask):</h3>
+    <div class="suggested-chips">
+      {% for q in suggested_questions %}
+      <button class="suggested-chip" onclick="askSuggestedQuestion('{{ q }}')">
+        <span>{{ q }}</span> &rarr;
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

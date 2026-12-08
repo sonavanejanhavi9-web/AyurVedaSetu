@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Knowledge Library (Shastra Kosha) — AyurVedaSetu{% endblock %}
+
+{% block content %}
+<div class="container page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <span class="page-kicker">Shastra Kosha · Curated Repository</span>
+    <h1 class="page-title">Knowledge Library</h1>
+    <p class="page-desc">
+      Search and explore verified Ayurvedic concepts, chronobiological regimens, classical texts, and botanical indices.
+    </p>
+  </div>
+
+  <!-- Search & Filter Controls -->
+  <form action="{{ url_for('library') }}" method="GET" class="filter-controls-form">
+    <!-- Search Bar -->
+    <div class="search-input-group main-search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input 
+        type="text" 
+        name="q" 
+        value="{{ search_q }}" 
+        placeholder="Search by title, concept keyword (e.g. Ama, Virya), or text..."
+      >
+      <button type="submit" class="btn btn-primary">Search</button>
+      {% if search_q or selected_cat != 'All' or selected_claim != 'All' or verified_only %}
+      <a href="{{ url_for('library') }}" class="btn btn-outline">Reset Filters</a>
+      {% endif %}
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="category-tabs">
+      {% for cat in categories %}
+      <a 
+        href="{{ url_for('library', q=search_q, category=cat, claim_type=selected_claim, verified_only='1' if verified_only else '0') }}" 
+        class="category-tab {% if selected_cat == cat %}active{% endif %}"
+      >
+        {{ cat }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- Secondary Filters Row -->
+    <div class="secondary-filters">
+      <div class="filter-group">
+        <label for="claim_type">Claim Classification:</label>
+        <select name="claim_type" id="claim_type" onchange="this.form.submit()">
+          <option value="All" {% if selected_claim == 'All' %}selected{% endif %}>All Claim Types</option>
+          <option value="Traditional textual description" {% if selected_claim == 'Traditional textual description' %}selected{% endif %}>Traditional textual description</option>
+          <option value="Modern research summary" {% if selected_claim == 'Modern research summary' %}selected{% endif %}>Modern research summary</option>
+          <option value="Educational interpretation" {% if selected_claim == 'Educational interpretation' %}selected{% endif %}>Educational interpretation</option>
+        </select>
+      </div>
+
+      <div class="filter-group checkbox-group">
+        <input 
+          type="checkbox" 
+          id="verified_only" 
+          name="verified_only" 
+          value="1" 
+          {% if verified_only %}checked{% endif %}
+          onchange="this.form.submit()"
+        >
+        <label for="verified_only">Show only Source Verified entries</label>
+      </div>
+
+      <!-- Preserve Category Hidden Input -->
+      <input type="hidden" name="category" value="{{ selected_cat }}">
+    </div>
+  </form>
+
+  <!-- Results Count -->
+  <div class="results-bar">
+    <span>Showing <strong>{{ entries|length }}</strong> curated records</span>
+    {% if search_q %}
+    <span>Keyword: "<em>{{ search_q }}</em>"</span>
+    {% endif %}
+  </div>
+
+  <!-- Articles Grid -->
+  {% if entries %}
+  <div class="grid grid-3">
+    {% for entry in entries %}
+    <article class="card knowledge-card">
+      <div class="card-meta">
+        <span class="card-category">{{ entry.category }}</span>
+        <span class="card-status verified-badge">✓ {{ entry.review_status }}</span>
+      </div>
+
+      <h2 class="card-title">
+        <a href="{{ url_for('knowledge_detail', entry_id=entry.id) }}">{{ entry.title }}</a>
+      </h2>
+
+      <p class="card-summary">{{ entry.summary }}</p>
+
+      {% if entry.classical_reference %}
+      <div class="shloka-quote">
+        <em>{{ entry.classical_reference }}</em>
+      </div>
+      {% endif %}
+
+      <div class="card-footer">
+        <div class="footer-meta">
+          <span class="reading-time">⏱ {{ entry.reading_time_minutes }} min read</span>
+          <span class="claim-tag">{{ entry.claim_type }}</span>
+        </div>
+        <a href="{{ url_for('knowledge_detail', entry_id=entry.id) }}" class="card-read-link">Read Shastra Study &rarr;</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <!-- Friendly Empty State -->
+  <div class="empty-state-box">
+    <div class="empty-icon">🔍</div>
+    <h3>No Knowledge Records Found</h3>
+    <p>
+      We couldn't find any curated records matching your query 
+      {% if search_q %}"<strong>{{ search_q }}</strong>"{% endif %} 
+      under the selected filters.
+    </p>
+    <a href="{{ url_for('library') }}" class="btn btn-primary">Clear Filters & View All Records</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — AyurVedaSetu{% endblock %}
+
+{% block content %}
+<div class="container empty-state-container">
+  <div class="empty-state-box">
+    <div class="empty-icon">📜</div>
+    <h2>Page or Record Not Found</h2>
+    <p>{{ message or "The requested Ayurvedic record or URL does not exist in the AyurVedaSetu repository." }}</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Return to Home Page</a>
+  </div>
+</div>
+{% endblock %}

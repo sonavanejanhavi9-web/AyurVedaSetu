@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}{{ plant.sanskrit_name }} ({{ plant.common_name }}) Monograph — AyurVedaSetu{% endblock %}
+
+{% block content %}
+<div class="container article-container">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-nav">
+    <a href="{{ url_for('plants') }}">&larr; Back to Medicinal Plants Directory</a>
+    <span>/</span>
+    <span class="active-crumb">{{ plant.sanskrit_name }}</span>
+  </nav>
+
+  <!-- Header -->
+  <header class="article-header">
+    <div class="article-meta-top">
+      <span class="article-category">Family: {{ plant.family }}</span>
+      <span class="dot-separator">·</span>
+      <span class="verified-status">✓ {{ plant.review_status }}</span>
+      <span class="dot-separator">·</span>
+      <span class="claim-badge">{{ plant.claim_type }}</span>
+    </div>
+
+    <div class="plant-hero-box">
+      <div>
+        <h1 class="article-headline">{{ plant.sanskrit_name }}</h1>
+        <p class="plant-hero-sub">Common Name: <strong>{{ plant.common_name }}</strong></p>
+        <p class="plant-hero-botanical">Botanical Name: <em>{{ plant.botanical_name }}</em></p>
+      </div>
+      <div class="hero-devanagari">{{ plant.sanskrit_script }}</div>
+    </div>
+
+    <div class="plant-parts-box">
+      <div class="part-item">
+        <strong>Officially Documented Parts Used (Prayojyanga):</strong>
+        <div class="tags-row">
+          {% for part in plant.parts_used %}
+          <span class="part-tag">{{ part }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% if plant.habitat %}
+      <div class="part-item">
+        <strong>Habitat & Geographic Occurrence:</strong>
+        <p>{{ plant.habitat }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- Rasa Panchaka 5-Tier Matrix -->
+  <section class="content-block bg-cream p-box">
+    <div class="matrix-header">
+      <h2 class="content-heading">Dravyaguna Pharmacology Matrix (Rasa Panchaka)</h2>
+      <span class="matrix-badge">Ayurvedic Pharmacopoeia of India (API)</span>
+    </div>
+
+    <div class="grid grid-4 matrix-grid">
+      <div class="matrix-cell">
+        <span class="cell-label">1. Rasa (Tastes)</span>
+        <span class="cell-val">{{ plant.rasa | join(', ') }}</span>
+      </div>
+      <div class="matrix-cell">
+        <span class="cell-label">2. Guna (Qualities)</span>
+        <span class="cell-val">{{ plant.guna | join(', ') }}</span>
+      </div>
+      <div class="matrix-cell">
+        <span class="cell-label">3. Virya (Potency)</span>
+        <span class="cell-val">{{ plant.virya }}</span>
+      </div>
+      <div class="matrix-cell">
+        <span class="cell-label">4. Vipaka (Post-Digestive)</span>
+        <span class="cell-val">{{ plant.vipaka }}</span>
+      </div>
+    </div>
+
+    <div class="matrix-extra-row">
+      {% if plant.prabhava %}
+      <div class="extra-cell">
+        <strong>Prabhava (Unique Empirical Action):</strong>
+        <span>{{ plant.prabhava }}</span>
+      </div>
+      {% endif %}
+      <div class="extra-cell">
+        <strong>Dosha Karma (Balancing Action):</strong>
+        <span>{{ plant.dosha_karma }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traditional Context -->
+  <section class="content-block">
+    <h2 class="content-heading">Traditional Context & Classical Indications</h2>
+    <p class="content-body">{{ plant.traditional_context }}</p>
+
+    {% if plant.modern_research_note %}
+    <div class="modern-research-box">
+      <h3>Modern Phytochemical & Preclinical Research Summary:</h3>
+      <p>{{ plant.modern_research_note }}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Botanical Identification -->
+  <section class="content-block">
+    <h2 class="content-heading">Botanical Identification & Morphology</h2>
+    <p class="content-body">{{ plant.identification_notes }}</p>
+  </section>
+
+  <!-- Precautions & Safety (Strictly avoiding dosage/prescriptions) -->
+  <section class="content-block precautions-box">
+    <div class="precautions-header">
+      <span class="warning-icon">⚠️</span>
+      <h2>Documented Precautions & Contraindications</h2>
+    </div>
+    <p class="precautions-intro">
+      Herbal substances exert active biochemical effects on human physiology. The following contraindications are recorded in clinical literature:
+    </p>
+    <ul class="precautions-list">
+      {% for prec in plant.precautions %}
+      <li>{{ prec }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Linked Knowledge Entry -->
+  {% if linked_entry %}
+  <section class="content-block">
+    <div class="linked-plant-banner">
+      <div>
+        <span class="kicker">Classical Treatise Record</span>
+        <h3>{{ linked_entry.title }}</h3>
+        <p>{{ linked_entry.summary }}</p>
+      </div>
+      <a href="{{ url_for('knowledge_detail', entry_id=linked_entry.id) }}" class="btn btn-primary">Open Shastra Study &rarr;</a>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Source References -->
+  {% if sources %}
+  <section class="content-block sources-section">
+    <h2 class="content-heading">Monograph Citations & Pharmacopoeial References</h2>
+    <div class="sources-list">
+      {% for src in sources %}
+      <div class="source-card">
+        <div class="source-top">
+          <h3 class="source-title">{{ src.title }}</h3>
+          <span class="source-type-tag">{{ src.source_type }}</span>
+        </div>
+        <p><strong>Cited Monograph / Page:</strong> {{ src.relevant_section_or_page }}</p>
+        <p><em>Context:</em> {{ src.relationship_note }}</p>
+        {% if src.source_url %}
+        <a href="{{ src.source_url }}" target="_blank" rel="noreferrer" class="source-portal-link">
+          Open Official Pharmacopoeia Portal ↗
+        </a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+</div>
+{% endblock %}

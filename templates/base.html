@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AyurVedaSetu — An IKS-Based Ayurvedic Knowledge Learning Platform{% endblock %}</title>
+  <meta name="description" content="Explore, learn, and connect with India's authentic Ayurvedic wisdom through source-grounded digital learning.">
+  
+  <!-- Google Fonts: Traditional Serif (Cinzel) + Readable Sans (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="{{ url_for('index') }}" class="brand-identity">
+        <div class="brand-logo">
+          <!-- Botanical Leaf SVG -->
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <path d="M12 2C12 2 13 8 18 10C13 12 12 18 12 18C12 18 11 12 6 10C11 8 12 2 12 2Z" opacity="0.4"/>
+            <path d="M12 22C12 22 13 16 19 14C14 12 13 6 13 6C13 6 12 12 7 14C12 16 12 22 12 22Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AyurVedaSetu</span>
+          <span class="brand-tagline">Explore • Learn • Connect with India's Wisdom</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav">
+        <a href="{{ url_for('index') }}" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('library') }}" class="nav-link {% if request.path.startswith('/library') or request.path.startswith('/knowledge') %}active{% endif %}">Knowledge Library</a>
+        <a href="{{ url_for('plants') }}" class="nav-link {% if request.path.startswith('/plants') or request.path.startswith('/plant/') %}active{% endif %}">Medicinal Plants</a>
+        <a href="{{ url_for('assistant') }}" class="nav-link {% if request.path.startswith('/assistant') %}active{% endif %}">Learning Assistant</a>
+        <a href="{{ url_for('quiz') }}" class="nav-link {% if request.path.startswith('/quiz') %}active{% endif %}">Quiz</a>
+        <a href="{{ url_for('about') }}" class="nav-link {% if request.path.startswith('/about') %}active{% endif %}">About & IKS</a>
+      </nav>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+      <a href="{{ url_for('index') }}" class="mobile-nav-link">Home</a>
+      <a href="{{ url_for('library') }}" class="mobile-nav-link">Knowledge Library</a>
+      <a href="{{ url_for('plants') }}" class="mobile-nav-link">Medicinal Plants</a>
+      <a href="{{ url_for('assistant') }}" class="mobile-nav-link">Learning Assistant</a>
+      <a href="{{ url_for('quiz') }}" class="mobile-nav-link">Interactive Quiz</a>
+      <a href="{{ url_for('about') }}" class="mobile-nav-link">About & IKS</a>
+    </div>
+  </header>
+
+  <!-- Global Educational Safety Notice -->
+  <div class="safety-banner-wrapper">
+    <div class="container">
+      <div class="safety-banner">
+        <span class="safety-badge">Educational Notice</span>
+        <p>
+          <strong>AyurVedaSetu is an educational platform for exploring traditional knowledge.</strong> It does not provide medical diagnosis, personalized treatment, or dosage advice. Traditional descriptions and modern clinical evidence are not interchangeable. Consult a qualified healthcare professional for medical concerns.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dynamic Page Content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 class="footer-heading">AyurVedaSetu</h3>
+          <p class="footer-text">
+            An Indian Knowledge Systems (IKS) academic portal bridging classical Sanskrit medical treatises with verifiable, source-linked digital learning for engineering and multidisciplinary students.
+          </p>
+          <p class="footer-iks-tag">NEP 2020 IKS Pedagogical Alignment</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Learning Modules</h3>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('library') }}">Knowledge Library (Shastra Kosha)</a></li>
+            <li><a href="{{ url_for('plants') }}">Medicinal Flora (Dravyaguna)</a></li>
+            <li><a href="{{ url_for('assistant') }}">Educational Retrieval Assistant</a></li>
+            <li><a href="{{ url_for('quiz') }}">Interactive Formative Quiz</a></li>
+            <li><a href="{{ url_for('about') }}">About & Epistemology</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Authoritative Citations</h3>
+          <ul class="footer-links">
+            <li><a href="https://ayushportal.nic.in" target="_blank" rel="noreferrer">Ministry of AYUSH Portal ↗</a></li>
+            <li><a href="https://pcimh.gov.in" target="_blank" rel="noreferrer">Ayurvedic Pharmacopoeia (API) ↗</a></li>
+            <li><a href="https://nmpb.nic.in" target="_blank" rel="noreferrer">National Medicinal Plants Board ↗</a></li>
+            <li><span>Brihat Trayi: Charaka, Sushruta & Vagbhata</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Academic Project Viva</h3>
+          <p class="footer-text">
+            Third-Year B.E. Information Technology Indian Knowledge Systems (IKS) Capstone Case Study. Built using Python Flask, SQLite, HTML5, CSS3, and Vanilla JavaScript.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AyurVedaSetu · Third-Year Engineering IT College Demonstration · All classical citations strictly referenced.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

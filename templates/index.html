@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}AyurVedaSetu — Discover India's Ayurvedic Heritage{% endblock %}
+
+{% block content %}
+<div class="home-page">
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-kicker">Indian Knowledge Systems (IKS) Educational Portal</span>
+        <h1 class="hero-title">Discover India’s Authentic Ayurvedic Heritage</h1>
+        <p class="hero-subtitle">
+          An academic digital platform organizing traditional Sanskrit medical treatises with verifiable citations, botanical monographs, and structured interactive learning.
+        </p>
+
+        <!-- Functional Search Bar -->
+        <form action="{{ url_for('library') }}" method="GET" class="hero-search-form">
+          <div class="search-input-group">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input 
+              type="text" 
+              name="q" 
+              placeholder="Search concepts, plants, or texts (e.g., Tridosha, Haridra, Dinacharya)..." 
+              required
+            >
+            <button type="submit" class="btn btn-primary">Search Repository</button>
+          </div>
+          <div class="quick-topics">
+            <span>Quick explore:</span>
+            <a href="{{ url_for('library', q='Tridosha') }}">Tridosha</a>
+            <a href="{{ url_for('library', q='Dinacharya') }}">Dinacharya</a>
+            <a href="{{ url_for('library', q='Haridra') }}">Haridra</a>
+            <a href="{{ url_for('library', q='Brihat Trayi') }}">Brihat Trayi</a>
+            <a href="{{ url_for('library', q='Ahara') }}">Ahara Vidhi</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Modules Section -->
+  <section class="section modules-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Core Learning Modules</h2>
+        <p class="section-subtitle">Structured pathways for exploring traditional Indian healthcare science</p>
+      </div>
+
+      <div class="grid grid-4">
+        <a href="{{ url_for('library') }}" class="module-card">
+          <div class="module-icon">📚</div>
+          <h3 class="module-title">Knowledge Library</h3>
+          <p class="module-desc">Explore verified articles on foundational principles, Dinacharya, Ritucharya, diet, and classical texts.</p>
+          <span class="module-link">Browse Records &rarr;</span>
+        </a>
+
+        <a href="{{ url_for('plants') }}" class="module-card">
+          <div class="module-icon">🌿</div>
+          <h3 class="module-title">Medicinal Plants</h3>
+          <p class="module-desc">Botanical profiles detailing Rasa Panchaka energetics, family taxonomy, and pharmacopoeial references.</p>
+          <span class="module-link">Explore Flora &rarr;</span>
+        </a>
+
+        <a href="{{ url_for('assistant') }}" class="module-card">
+          <div class="module-icon">✨</div>
+          <h3 class="module-title">Learning Assistant</h3>
+          <p class="module-desc">Retrieval-grounded question answering strictly cited from classical texts with medical safety guardrails.</p>
+          <span class="module-link">Ask Questions &rarr;</span>
+        </a>
+
+        <a href="{{ url_for('quiz') }}" class="module-card">
+          <div class="module-icon">📝</div>
+          <h3 class="module-title">Interactive Quiz</h3>
+          <p class="module-desc">Self-assessment assessments with instant score calculations, verified explanations, and source links.</p>
+          <span class="module-link">Test Knowledge &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Knowledge Cards Section -->
+  <section class="section featured-knowledge-section bg-sage">
+    <div class="container">
+      <div class="section-header flex-between">
+        <div>
+          <h2 class="section-title">Featured Knowledge Records</h2>
+          <p class="section-subtitle">Curated classical concepts with bibliographic source references</p>
+        </div>
+        <a href="{{ url_for('library') }}" class="btn btn-outline">View All ({{ total_entries }}) &rarr;</a>
+      </div>
+
+      <div class="grid grid-2">
+        {% for entry in featured_entries %}
+        <article class="card knowledge-card">
+          <div class="card-meta">
+            <span class="card-category">{{ entry.category }}</span>
+            <span class="card-status verified-badge">✓ {{ entry.review_status }}</span>
+          </div>
+
+          <h3 class="card-title">
+            <a href="{{ url_for('knowledge_detail', entry_id=entry.id) }}">{{ entry.title }}</a>
+          </h3>
+
+          <p class="card-summary">{{ entry.summary }}</p>
+
+          {% if entry.classical_reference %}
+          <div class="shloka-quote">
+            <span class="shloka-label">Classical Reference:</span>
+            <em>{{ entry.classical_reference }}</em>
+          </div>
+          {% endif %}
+
+          <div class="card-footer">
+            <span class="claim-type-tag">{{ entry.claim_type }}</span>
+            <a href="{{ url_for('knowledge_detail', entry_id=entry.id) }}" class="card-read-link">Read Full Entry &rarr;</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Medicinal Plants Section -->
+  <section class="section plants-section">
+    <div class="container">
+      <div class="section-header flex-between">
+        <div>
+          <h2 class="section-title">Curated Medicinal Flora (Dravyaguna)</h2>
+          <p class="section-subtitle">Botanical taxonomy paired with authentic Ayurvedic pharmacology</p>
+        </div>
+        <a href="{{ url_for('plants') }}" class="btn btn-outline">Explore Plant Directory &rarr;</a>
+      </div>
+
+      <div class="grid grid-3">
+        {% for plant in plants %}
+        <article class="card plant-card">
+          <div class="card-meta">
+            <span class="card-category">Family: {{ plant.family }}</span>
+            <span class="card-status verified-badge">✓ {{ plant.review_status }}</span>
+          </div>
+
+          <div class="plant-header">
+            <div>
+              <h3 class="plant-sanskrit">
+                <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">{{ plant.sanskrit_name }}</a>
+              </h3>
+              <p class="plant-common">{{ plant.common_name }} · <em>{{ plant.botanical_name }}</em></p>
+            </div>
+            <span class="devanagari-script">{{ plant.sanskrit_script }}</span>
+          </div>
+
+          <div class="plant-strip">
+            <div><strong>Virya:</strong> {{ plant.virya }}</div>
+            <div><strong>Vipaka:</strong> {{ plant.vipaka }}</div>
+            <div class="full-width"><strong>Karma:</strong> {{ plant.dosha_karma }}</div>
+          </div>
+
+          <p class="plant-desc">{{ plant.traditional_context[:160] }}...</p>
+
+          <div class="card-footer">
+            <span class="claim-type-tag">{{ plant.claim_type }}</span>
+            <a href="{{ url_for('plant_detail', plant_id=plant.id) }}" class="card-read-link">View Monograph &rarr;</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explanation of Source-Linked Traditional Knowledge (IKS Framework) -->
+  <section class="section iks-explanation-section bg-cream">
+    <div class="container">
+      <div class="iks-card">
+        <div class="iks-badge">Indian Knowledge Systems (IKS) & NEP 2020</div>
+        <h2 class="iks-heading">Why Source-Linked Traditional Knowledge Matters</h2>
+        <p class="iks-body">
+          Ayurveda is codified in classical treatises containing rigorous epistemological methodologies (<em>Pramana Vijnana</em>). AyurVedaSetu avoids pseudoscientific assertions by linking every claim directly to primary classical texts (Charaka Samhita, Sushruta Samhita, Ashtanga Hridaya) and official government pharmacopoeias (PCIM&H, Ministry of AYUSH). We explicitly distinguish ancient qualitative observations from modern clinical trials, upholding academic integrity for university education.
+        </p>
+        <div class="iks-points">
+          <div class="iks-point-item">
+            <strong>1. Verifiable Textual Citations:</strong> Exact book, chapter, and verse references for every concept.
+          </div>
+          <div class="iks-point-item">
+            <strong>2. Clear Epistemic Boundaries:</strong> Traditional texts and modern clinical evidence are treated as distinct domains.
+          </div>
+          <div class="iks-point-item">
+            <strong>3. Active Formative Assessment:</strong> Quizzes and AI retrieval directly grounded in curated sources.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

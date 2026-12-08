@@ -1,0 +1,6 @@
+{
+  "name": "AyurVedaSetu — IKS Knowledge Platform",
+  "description": "Indian Knowledge Systems (IKS) educational platform preserving, organizing, and connecting traditional Ayurvedic wisdom with credible sources and interactive learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

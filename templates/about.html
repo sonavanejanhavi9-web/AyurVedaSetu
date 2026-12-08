@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}About AyurVedaSetu — IKS Academic Platform{% endblock %}
+
+{% block content %}
+<div class="container article-container">
+
+  <div class="page-header">
+    <span class="page-kicker">Indian Knowledge Systems (IKS) · Academic Case Study</span>
+    <h1 class="page-title">About AyurVedaSetu</h1>
+    <p class="page-desc">
+      Connecting India’s ancient Sanskrit medical literature with verifiable, source-linked digital learning for engineering and multidisciplinary students.
+    </p>
+  </div>
+
+  <article class="article-content">
+    <section class="content-block">
+      <h2 class="content-heading">1. Project Motivation & The NEP 2020 Mandate</h2>
+      <p class="content-body">
+        The National Education Policy (NEP 2020) Paragraph 4.27 emphasizes integrating Indian Knowledge Systems (IKS) into higher education to instill pride, critical inquiry, and cultural literacy. Ayurveda constitutes one of the most sophisticated applied scientific traditions within IKS, functioning as an Upaveda of the Atharvaveda with centuries of empirical clinical development.
+      </p>
+      <p class="content-body">
+        However, traditional knowledge is frequently misrepresented in modern digital environments—either degraded by pseudoscientific wellness claims that lack textual backing, or confined to inaccessible Sanskrit manuscripts that computer science and engineering scholars cannot easily navigate.
+      </p>
+      <p class="content-body">
+        <strong>AyurVedaSetu ("The Bridge of Ayurveda")</strong> addresses this gap by engineering a relational knowledge repository that catalogs core Ayurvedic principles, chronobiology, and medicinal flora with verified bibliographic provenance.
+      </p>
+    </section>
+
+    <section class="content-block bg-sage-light p-box">
+      <h2 class="content-heading">2. Epistemological Demarcation: Texts vs. Clinical Trials</h2>
+      <p class="content-body">
+        A fundamental design pillar of AyurVedaSetu is epistemic transparency:
+      </p>
+      <div class="grid grid-2 p-gap">
+        <div class="card p-card">
+          <h3>Traditional Textual Descriptions</h3>
+          <p>Codified in classical treatises like Charaka Samhita and Sushruta Samhita. These represent centuries of experiential systemic modeling using the <em>Rasa Panchaka</em> framework (qualitative energetics, tastes, and thermal potencies).</p>
+        </div>
+        <div class="card p-card">
+          <h3>Modern Clinical Research</h3>
+          <p>Published in peer-reviewed scientific journals and official pharmacopoeias (AYUSH Research Portal, Kew POWO). These isolate active chemical molecules (such as curcumin or withanolides) in preclinical trials.</p>
+        </div>
+      </div>
+      <p class="content-body note-italics">
+        *Note: AyurVedaSetu never presents ancient experiential claims as modern clinical facts, nor does it dismiss classical insights as unverified folklore. Both are clearly demarcated for educational study.*
+      </p>
+    </section>
+
+    <section class="content-block">
+      <h2 class="content-heading">3. Academic Engineering Project Specifications</h2>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <strong>Curriculum:</strong>
+          <span>Third-Year B.E. Information Technology (Indian Knowledge Systems Case Study)</span>
+        </div>
+        <div class="spec-card">
+          <strong>Technology Stack:</strong>
+          <span>Python Flask, SQLite3, Jinja2 Templates, HTML5, CSS3, Vanilla JavaScript</span>
+        </div>
+        <div class="spec-card">
+          <strong>Search & QA Method:</strong>
+          <span>Deterministic Token-Weighted Inverted Keyword Retrieval with Medical Red-Flag Guards</span>
+        </div>
+        <div class="spec-card">
+          <strong>Database Design:</strong>
+          <span>Normalized SQLite entities with Foreign Key cascade protection</span>
+        </div>
+      </div>
+    </section>
+  </article>
+
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+# AyurVedaSetu - Python Flask Dependencies for Windows / Local Environment
+# Suitable for Third-Year Engineering IT College Viva Voce & Academic Demonstration
+Flask>=3.0.0
+Jinja2>=3.1.2
+pytest>=8.0.0
